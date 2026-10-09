@@ -1,0 +1,7 @@
+name = "notes-api-muhamad-rama-prasetyo"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "NOTES"
+id = "2fde882ffe8846209f6841fe2d7ce431"
