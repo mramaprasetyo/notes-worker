@@ -9,6 +9,25 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Endpoint baru untuk Tugas Create (C6): GET /notes/:id
+    if (url.pathname.startsWith("/notes/")) {
+      const id = url.pathname.slice("/notes/".length).trim();
+
+      if (!id) {
+        return json({ error: "Not found" }, 404);
+      }
+
+      if (request.method === "GET") {
+        const item = await env.NOTES.get(`note:${id}`, "json");
+        if (!item) {
+          return json({ error: "Note not found" }, 404);
+        }
+        return json(item);
+      }
+
+      return json({ error: "Method not allowed" }, 405);
+    }
+
     if (url.pathname !== "/notes") {
       return json({ error: "Not found" }, 404);
     }
